@@ -1,0 +1,17 @@
+title: PoE2まとめ
+description: Path of Exile 2 の最新情報・パッチノート・攻略を日本語でまとめるサイト
+lang: ja
+theme: minima
+permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 独自ドメインを取ったら url を書き換える。
+# ユーザーページ(<name>.github.io)ならこのまま。プロジェクトページなら baseurl: "/<リポジトリ名>"
+url: ""
+baseurl: ""
+
+exclude:
+  - README.md
