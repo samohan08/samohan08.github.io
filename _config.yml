@@ -9,8 +9,8 @@ plugins:
   - jekyll-seo-tag
 
 # 独自ドメインを取ったら url を書き換える。
-# ユーザーページ(<name>.github.io)ならこのまま。プロジェクトページなら baseurl: "/<リポジトリ名>"
-url: ""
+# ユーザーページ(<name>.github.io)なので baseurl は空のまま。
+url: "https://samohan08.github.io"
 baseurl: ""
 
 exclude:
