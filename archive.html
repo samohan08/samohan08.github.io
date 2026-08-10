@@ -1,0 +1,27 @@
+---
+layout: page
+title: 記事一覧
+permalink: /archive/
+---
+
+{% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y年%m月'" %}
+{% for m in months %}
+  <h2 id="m-{{ m.name | slugify }}">{{ m.name }}</h2>
+  <ul class="archive-list">
+    {% for post in m.items %}
+      <li><span class="side-date">{{ post.date | date: "%m/%d" }}</span>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+
+{% assign cats = site.categories | sort %}
+{% for c in cats %}
+  <h2 id="cat-{{ c[0] | slugify }}">{{ c[0] }}</h2>
+  <ul class="archive-list">
+    {% for post in c[1] %}
+      <li><span class="side-date">{{ post.date | date: "%Y/%m/%d" }}</span>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+{% endfor %}

@@ -1,0 +1,151 @@
+---
+# minima のスタイルを読み込んだうえで、まとめブログ風の2カラムを被せる。
+---
+
+$content-width: 1120px;
+$on-laptop:     1120px;
+$base-font-size: 15px;
+$brand-color:   #2b6cb0;
+
+@import "minima";
+
+/* ---- 2カラム（メイン + 右サイドバー） ---- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+  align-items: start;
+}
+@media screen and (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ---- 記事カード ---- */
+.card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 3px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+.card .meta {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+}
+.card .cat {
+  display: inline-block;
+  background: #eef3fa;
+  color: #2b6cb0;
+  border-radius: 2px;
+  padding: 1px 7px;
+  margin-right: 6px;
+}
+.card-title {
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.card-title a { color: #1a1a1a; text-decoration: none; }
+.card-title a:hover { color: #2b6cb0; text-decoration: underline; }
+
+.card-body { display: flex; gap: 14px; }
+.card-body .thumb { flex: 0 0 160px; }
+.card-body .thumb img {
+  width: 160px; height: 120px;
+  object-fit: cover;
+  border: 1px solid #e2e2e2;
+}
+.excerpt { margin: 0; font-size: 14px; color: #444; line-height: 1.7; }
+@media screen and (max-width: 480px) {
+  .card-body { display: block; }
+  .card-body .thumb img { width: 100%; height: auto; margin-bottom: 10px; }
+}
+
+.more { margin: 14px 0 0; text-align: right; }
+.more a {
+  display: inline-block;
+  background: #2b6cb0;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.more a:hover { background: #1e4e80; }
+.empty { color: #888; }
+
+/* ---- 本文 ---- */
+.post-body { font-size: 15px; line-height: 1.9; }
+.post-body img { max-width: 100%; height: auto; }
+.post-body blockquote {
+  border-left: 4px solid #cfd8e3;
+  background: #f7f9fc;
+  color: #444;
+  font-style: normal;
+  padding: 8px 14px;
+  margin: 14px 0;
+}
+.post-body h2 {
+  font-size: 19px;
+  border-left: 5px solid #2b6cb0;
+  padding-left: 10px;
+  margin-top: 32px;
+}
+.post-body h3 { font-size: 16px; margin-top: 24px; }
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e2e2;
+}
+.post-nav .next { margin-left: auto; text-align: right; }
+
+/* ---- サイドバー ---- */
+.side-col .widget {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 3px;
+  margin-bottom: 20px;
+}
+.side-col .widget h2 {
+  font-size: 14px;
+  margin: 0;
+  padding: 9px 12px;
+  background: #2b6cb0;
+  color: #fff;
+  border-radius: 2px 2px 0 0;
+}
+.side-list { list-style: none; margin: 0; padding: 8px 12px; }
+.side-list li {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 6px 0;
+  border-bottom: 1px dotted #e2e2e2;
+}
+.side-list li:last-child { border-bottom: none; }
+.side-date { color: #999; font-size: 11px; margin-left: 4px; }
+
+/* ---- ページャ ---- */
+.pager { text-align: center; margin: 26px 0; }
+.pager a, .pager .cur {
+  display: inline-block;
+  min-width: 34px;
+  padding: 6px 9px;
+  margin: 0 2px;
+  border: 1px solid #d5d5d5;
+  border-radius: 3px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.pager .cur { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+
+.archive-list { list-style: none; margin: 0 0 26px; padding: 0; }
+.archive-list li { padding: 5px 0; border-bottom: 1px dotted #e2e2e2; font-size: 14px; }
+
+body { background: #f2f4f7; }
+.site-header { background: #fff; border-top: 4px solid #2b6cb0; }
